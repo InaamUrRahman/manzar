@@ -1,0 +1,23 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Build/test artifacts
+build/
+dist/
+*.egg-info/
+.coverage
+.pytest_cache/
+
+# Local configuration, credentials, data and logs
+.env
+.env.*
+*.log
+*.sqlite
+*.sqlite3
+*.db
+mail.secret
+settings.json
