@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install Asad Dashboard for the current user — no root required.
+# Install Manzar Dashboard for the current user — no root required.
 #
 #   ./install.sh            install launcher, icons and application menu entry
 #   ./install.sh --uninstall
@@ -13,7 +13,7 @@ if [ "${1:-}" = "--uninstall" ] || [ "${1:-}" = "uninstall" ]; then
 fi
 if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
     cat <<'EOF'
-Install Asad Dashboard for the current user — no root required.
+Install Manzar Dashboard for the current user — no root required.
 
   ./install.sh            install launcher, icons and application menu entry
   ./install.sh --uninstall
@@ -23,24 +23,24 @@ EOF
     exit 0
 fi
 
-LAUNCHER="${PROJECT_DIR}/asad"
+LAUNCHER="${PROJECT_DIR}/manzar"
 DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
 BIN_DIR="${HOME}/.local/bin"
 APPS_DIR="${DATA_HOME}/applications"
 ICONS_DIR="${DATA_HOME}/icons/hicolor"
-DESKTOP_FILE="${APPS_DIR}/asad-dashboard.desktop"
+DESKTOP_FILE="${APPS_DIR}/manzar-dashboard.desktop"
 
 chmod +x "${LAUNCHER}" "${PROJECT_DIR}/install.sh" "${PROJECT_DIR}/uninstall.sh" 2>/dev/null || true
 
 # 1. Launcher on PATH (symlink; the launcher resolves its own real path).
 mkdir -p "${BIN_DIR}"
-ln -sfn "${LAUNCHER}" "${BIN_DIR}/asad"
-echo "Launcher:      ${BIN_DIR}/asad -> ${LAUNCHER}"
+ln -sfn "${LAUNCHER}" "${BIN_DIR}/manzar"
+echo "Launcher:      ${BIN_DIR}/manzar -> ${LAUNCHER}"
 
 # 2. Application icons for the menu, tray and notifications.
 for size in 22 24 32 48 64 128 256; do
-    src="${PROJECT_DIR}/assets/icons/hicolor/${size}x${size}/apps/asad.png"
-    dst="${ICONS_DIR}/${size}x${size}/apps/asad.png"
+    src="${PROJECT_DIR}/assets/icons/hicolor/${size}x${size}/apps/manzar.png"
+    dst="${ICONS_DIR}/${size}x${size}/apps/manzar.png"
     if [ -f "${src}" ]; then
         mkdir -p "$(dirname "${dst}")"
         install -m 0644 "${src}" "${dst}"
@@ -55,14 +55,14 @@ cat > "${DESKTOP_FILE}" <<EOF
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Asad Dashboard
-Name[ur]=اسد ڈیش بورڈ
+Name=Manzar Dashboard
+Name[ur]=منظر ڈیش بورڈ
 GenericName=Desktop Dashboard
 Comment=Calm desktop dashboard: clock, weather, prayer times, media, top apps and websites
 Comment[ur]=پرسکون ڈیسک ٹاپ ڈیش بورڈ: گھڑی، موسم، اوقاتِ نماز، میڈیا، روزمرہ ایپس اور ویب سائٹس
 Exec="${escaped_exec}"
 Path=${PROJECT_DIR}
-Icon=asad
+Icon=manzar
 Terminal=false
 Categories=Utility;
 Keywords=dashboard;home screen;clock;weather;prayer;apps;websites;
@@ -89,12 +89,12 @@ esac
 
 cat <<EOF
 
-Asad Dashboard is installed.
+Manzar Dashboard is installed.
 
-Start it:              asad
-Start on the desktop:  asad --home     (home-screen mode, replaces the wallpaper)
-Back to a window:      asad --window
-Hide to the tray:      asad --hide
+Start it:              manzar
+Start on the desktop:  manzar --home     (home-screen mode, replaces the wallpaper)
+Back to a window:      manzar --window
+Hide to the tray:      manzar --hide
 
 In the app: right-click the dashboard → Settings and widgets… (or tray icon → Settings…):
   • Widgets tab   → pin daily-use apps and add custom websites

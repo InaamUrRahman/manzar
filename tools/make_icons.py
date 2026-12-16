@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Asad application icons (rounded teal tile with an A mark)."""
+"""Generate the Manzar application icons (rounded teal tile with an M mark)."""
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -32,12 +32,11 @@ def render(size):
     img.paste(grad, (0, 0), mask)
     draw = ImageDraw.Draw(img)
     ink = (11, 27, 38, 255)
-    # Stylised A mark for Asad, drawn as strokes with rounded ends.
+    # Stylised M mark for Manzar, drawn as a rounded monoline.
     w = int(BASE * 0.105)
     r = w // 2
     strokes = [
-        [(0.275, 0.73), (0.50, 0.285), (0.725, 0.73)],
-        [(0.385, 0.585), (0.615, 0.585)],
+        [(0.275, 0.73), (0.275, 0.30), (0.50, 0.53), (0.725, 0.30), (0.725, 0.73)],
     ]
     for stroke in strokes:
         pts = [(int(x * BASE), int(y * BASE)) for x, y in stroke]
@@ -55,11 +54,11 @@ def main():
         folder = ROOT / "assets" / "icons" / "hicolor" / f"{size}x{size}" / "apps"
         folder.mkdir(parents=True, exist_ok=True)
         icon = render(size)
-        icon.save(folder / "asad.png")
+        icon.save(folder / "manzar.png")
         if size == 256:
-            icon.save(folder / "asad.png")
-    # A generic scalable-friendly fallback copy at assets/asad.png
-    render(128).save(ROOT / "assets" / "asad.png")
+            icon.save(folder / "manzar.png")
+    # A generic scalable-friendly fallback copy at assets/manzar.png
+    render(128).save(ROOT / "assets" / "manzar.png")
     print("icons written")
 
 

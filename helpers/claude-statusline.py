@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Code status-line helper for Asad Dashboard.
+"""Claude Code status-line helper for Manzar Dashboard.
 
 Claude Code can run this script as its ``statusLine`` command. Claude passes a
 JSON document on stdin that may contain ``rate_limits``:
@@ -10,7 +10,7 @@ JSON document on stdin that may contain ``rate_limits``:
     }}
 
 Only the window labels, used percentages and reset times are stored, in
-``<data dir>/claude.json`` where Asad picks them up.
+``<data dir>/claude.json`` where Manzar picks them up.
 """
 from __future__ import annotations
 
@@ -23,11 +23,11 @@ FIELDS = [("five_hour", "5h"), ("seven_day", "7d"), ("spend_limit", "Spend")]
 
 
 def data_directory():
-    override = os.environ.get("ASAD_DATA_DIR")
+    override = os.environ.get("MANZAR_DATA_DIR")
     if override:
         return Path(override)
     base = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
-    return Path(base) / "asad-dashboard"
+    return Path(base) / "manzar-dashboard"
 
 
 def _finite(value):
