@@ -575,7 +575,8 @@ class ManzarApp(Gtk.Application):
     # -- drawing helpers ----------------------------------------------------
     def fg_alpha(self):
         try:
-            value = float(self.store.get("opacity.foreground", 100) or 100)
+            raw = self.store.get("opacity.foreground", 100)
+            value = 100.0 if raw is None else float(raw)
         except (TypeError, ValueError):
             value = 100.0
         return clamp(value / 100.0, 0.1, 1.0)

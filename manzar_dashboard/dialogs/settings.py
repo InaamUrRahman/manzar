@@ -699,7 +699,7 @@ class SettingsDialog(Gtk.Dialog):
         box.pack_start(self._control_row("Start with login", "Launch Manzar automatically when you sign in to Cinnamon.", login_switch), False, False, 0)
 
         self._section(box, "Transparency")
-        self._opacity_row(box, "dashboard", "Dashboard background", 25, 100)
+        self._opacity_row(box, "dashboard", "Dashboard background", 0, 100)
         self._opacity_row(box, "card", "Cards", 25, 100)
         self._opacity_row(box, "foreground", "Text and icons", 50, 100)
 
@@ -747,8 +747,17 @@ class SettingsDialog(Gtk.Dialog):
         if theme and theme != self.app.store.get("theme"):
             self.app.store.set("theme", theme)
 
+    def _opacity_value(self, key, default=100):
+        value = self.app.store.get("opacity.%s" % key, default)
+        if value is None:
+            return default
+        try:
+            return int(round(float(value)))
+        except (TypeError, ValueError):
+            return default
+
     def _opacity_row(self, box, key, title, low, high):
-        current = int(round(float(self.app.store.get("opacity.%s" % key, 100) or 100)))
+        current = self._opacity_value(key)
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         row.set_margin_top(2)
         label = _label(title, "row-title")
@@ -767,7 +776,7 @@ class SettingsDialog(Gtk.Dialog):
         def on_change(_scale):
             value = int(round(scale.get_value()))
             value_label.set_text("%d%%" % value)
-            if int(round(float(self.app.store.get("opacity.%s" % key, 100) or 100))) != value:
+            if self._opacity_value(key) != value:
                 self.app.store.set("opacity.%s" % key, value)
 
         scale.connect("value-changed", on_change)

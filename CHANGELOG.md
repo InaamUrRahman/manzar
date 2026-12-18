@@ -12,6 +12,7 @@ All notable changes to Manzar are documented here. The format follows [Keep a Ch
 
 ### Changed
 
+- Dashboard background transparency now spans 0–100% (previously a minimum of 25%), and a stored value of `0` is applied correctly instead of falling back to 100%.
 - `manzar --version` now reads the version from the package instead of duplicating it in the entry point.
 - Expanded README requirements to cover optional GTK typelibs for notifications, keyring and tray support.
 

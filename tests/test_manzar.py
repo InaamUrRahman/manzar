@@ -408,6 +408,11 @@ class ThemeAndLayoutTests(unittest.TestCase):
         self.assertNotIn("codex", ids)
         self.assertEqual(theme.CARD_IDS[0], "clock")
 
+    def test_dashboard_opacity_can_be_zero(self):
+        css = theme.build_css({"theme": "dark", "opacity": {"dashboard": 0}})
+        root_rule = css.split(".home-root .manzar-root", 1)[1].split("\n.manzar-root {", 1)[1].split("}", 1)[0]
+        self.assertRegex(root_rule, r"background-color: rgba\(\d+, \d+, \d+, 0\.0000\);")
+
     def test_dashboard_spec(self):
         self.assertEqual(compute_dashboard_spec((0, 0, 1920, 1050)), (1680, 945, False))
         width, height, compact = compute_dashboard_spec((0, 0, 1366, 728))
