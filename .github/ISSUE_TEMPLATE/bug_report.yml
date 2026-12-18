@@ -1,0 +1,67 @@
+name: Bug report
+description: Report something that does not work in Manzar.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search existing issues first.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem and what you expected instead.
+      placeholder: Manzar shows ... but I expected ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Settings → Widgets
+        2. Add ...
+        3. Click ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Manzar version
+      description: Output of `manzar --version`.
+      placeholder: Manzar 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Linux distribution and desktop
+      placeholder: Linux Mint 22.3 Cinnamon
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Window mode
+      options:
+        - Home screen mode
+        - Floating dashboard
+        - Mini layout
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal output or traceback
+      description: Run `manzar` from a terminal to capture any errors.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or additional context
+    validations:
+      required: false

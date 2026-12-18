@@ -1,5 +1,9 @@
 # Manzar Dashboard
 
+[![CI](https://github.com/InaamUrRahman/manzar/actions/workflows/ci.yml/badge.svg)](https://github.com/InaamUrRahman/manzar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
 **Manzar** is a calm, customizable desktop dashboard for Linux Mint Cinnamon, built with Python 3 and GTK 3. It can run as a normal floating dashboard or as a desktop-layer home screen behind your application windows.
 
 منظر لینکس منٹ Cinnamon کے لیے ایک قابلِ تخصیص ڈیسک ٹاپ ڈیش بورڈ ہے۔ اسے عام فلوٹنگ ونڈو یا ڈیسک ٹاپ وال پیپر کی جگہ پس منظر میں چلنے والی ہوم اسکرین کے طور پر استعمال کیا جا سکتا ہے۔
@@ -28,10 +32,21 @@ On Linux Mint, install the runtime packages if needed:
 
 ```sh
 sudo apt update
-sudo apt install python3 python3-gi gir1.2-gtk-3.0 wmctrl
-# Optional tray support:
-sudo apt install gir1.2-ayatanaappindicator3-0.1
+sudo apt install python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 wmctrl
 ```
+
+Optional packages enable extra widgets:
+
+```sh
+# Tray icon:
+sudo apt install gir1.2-ayatanaappindicator3-0.1
+# Desktop notifications for the focus timer:
+sudo apt install gir1.2-notify-0.7
+# Keyring storage for the optional email widget:
+sudo apt install gir1.2-secret-1
+```
+
+Without the keyring, mail passwords fall back to a `0600` file under the Manzar data directory.
 
 Manzar uses Python's standard library and GTK bindings; it does not require pip packages. GTK, wmctrl, and Cinnamon components are supplied by the operating system.
 
@@ -102,6 +117,8 @@ python3 -m compileall -q manzar_dashboard
 ```
 
 The GUI uses GTK 3 / PyGObject. The code is organized under `manzar_dashboard/` with UI widgets, dialogs, services and configuration separated into modules.
+
+CI runs the tests, byte-compiles the package, checks the shell scripts and validates the installed desktop entry on every push. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for development setup, and [`CHANGELOG.md`](CHANGELOG.md) for release history.
 
 ## License
 

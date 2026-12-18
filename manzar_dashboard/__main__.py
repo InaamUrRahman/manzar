@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from . import __version__
 from .app import LAYOUT_CHOICES, TAB_CHOICES, run
 from .util import APP_NAME
 
@@ -19,7 +20,7 @@ def main(argv=None):
     parser.add_argument("--hide", action="store_true", help="hide the dashboard (keeps running in the tray)")
     parser.add_argument("--home", action="store_true", help="enable Home screen mode (replaces the desktop wallpaper)")
     parser.add_argument("--window", action="store_true", help="disable Home screen mode and show the floating dashboard")
-    parser.add_argument("--version", action="version", version="%s 1.0.0" % APP_NAME)
+    parser.add_argument("--version", action="version", version="%s %s" % (APP_NAME, __version__))
     args = parser.parse_args(argv)
     argv_out = [sys.argv[0]]
     if args.layout:
