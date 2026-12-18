@@ -154,6 +154,7 @@ window {{ font-family: "Noto Sans", "Ubuntu", "DejaVu Sans", sans-serif; }}
 /* --- focus --- */
 .t-focus-time {{ font-size: 42px; font-weight: 700; color: {c('ink')}; }}
 .t-focus-caption {{ font-size: 12.5px; color: {c('soft')}; }}
+.t-focus-duration {{ font-size: 11px; font-weight: 700; color: {c('soft')}; }}
 
 /* --- top apps / top websites --- */
 .t-card-hint {{ font-size: 11px; color: {c('muted')}; }}
@@ -214,6 +215,15 @@ def _widget_rules(p, fg, card_a):
 .btn-view:hover {{ background-color: {rgba_css(p['blue_hover'], fg)}; }}
 .btn-view label {{ color: {p['on_blue']}; font-weight: 700; }}
 .btn-small {{ padding: 5px 12px; font-size: 11.5px; }}
+button.btn.btn-step, .btn-step {{
+    background-color: {rgba_css(p['btn'], fg)}; color: {c('soft')};
+    padding: 0; min-width: 26px; min-height: 26px; border-radius: 999px;
+    font-size: 16px; font-weight: 700;
+}}
+button.btn.btn-step:hover, .btn-step:hover {{ background-color: {rgba_css(p['btn_hover'], fg)}; }}
+button.btn.btn-step:disabled, .btn-step:disabled {{ background-color: {rgba_css(p['track'], fg * 0.55)}; color: {c('muted', 0.6)}; }}
+button.btn.btn-step label, .btn-step label {{ color: {c('soft')}; font-weight: 700; }}
+button.btn.btn-step:disabled label, .btn-step:disabled label {{ color: {c('muted', 0.6)}; }}
 .btn-round {{
     background-color: {rgba_css(p['track'], fg)}; color: {c('soft')};
     padding: 0; min-width: 36px; min-height: 36px; border-radius: 999px;

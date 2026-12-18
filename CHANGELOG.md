@@ -6,6 +6,7 @@ All notable changes to Manzar are documented here. The format follows [Keep a Ch
 
 ### Added
 
+- Adjustable focus timer: focus sessions from 5 to 120 minutes (5-minute steps) and breaks from 1 to 60 minutes (1-minute steps), adjustable from the card's − / + buttons or **Settings → Widgets**.
 - GitHub Actions CI running unit tests, byte-compilation, shell syntax checks and desktop-entry validation.
 - Issue templates, pull-request template, contributing guide, code of conduct and security policy.
 - This changelog.

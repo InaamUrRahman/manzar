@@ -10,7 +10,9 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("GLib", "2.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
-from ..config import WIDGET_KEYS  # noqa: E402
+from ..config import (  # noqa: E402
+    FOCUS_LIMITS, FOCUS_STEPS, WIDGET_KEYS, focus_minutes, set_focus_minutes,
+)
 from ..services import secrets  # noqa: E402
 from ..services.apps import MAX_CUSTOM_APPS, clean_custom_apps, remove_custom_app  # noqa: E402
 from ..services.location import describe_place, search_cities  # noqa: E402
@@ -32,7 +34,7 @@ TABS = [
 WIDGET_INFO = [
     ("weather", "Weather & forecast", "Current conditions and the seven-day outlook on the clock card."),
     ("prayer", "Azan times", "Daily prayer timetable from AlAdhan on the clock card."),
-    ("focus", "Focus timer", "25-minute focus sessions with five-minute breaks and desktop notifications."),
+    ("focus", "Focus timer", "Adjustable focus sessions and breaks with desktop notifications."),
     ("dayprogress", "Day progress", "How much of today has passed in your city, with a reset countdown."),
     ("media", "Media controls", "Now playing information and playback buttons through MPRIS."),
     ("screentime", "Screen time", "Local active time and foreground app time, reset at midnight."),
@@ -104,6 +106,8 @@ class SettingsDialog(Gtk.Dialog):
         self._city_rows = {}
         self._color_buttons = {}
         self._widget_switches = {}
+        self._focus_value_labels = {}
+        self._focus_buttons = {}
         self._closing = False
 
         self.set_default_size(860, 800)
@@ -176,6 +180,8 @@ class SettingsDialog(Gtk.Dialog):
             self._refresh_custom_apps()
         elif key == "custom_sites":
             self._refresh_custom_sites()
+        elif key == "focus":
+            self._sync_focus_controls()
 
     # -- window behaviour ---------------------------------------------------
     def _on_delete(self, *_args):
@@ -483,6 +489,16 @@ class SettingsDialog(Gtk.Dialog):
         row.pack_end(_button("Show all widgets", self._show_all_widgets), False, False, 0)
         box.pack_start(row, False, False, 0)
 
+        self._section(box, "Focus timer lengths")
+        self._hint(
+            box,
+            "Set how long focus sessions and breaks last. The − and + buttons on the Focus timer card also "
+            "adjust the active mode, in %d- and %d-minute steps."
+            % (FOCUS_STEPS["focus_minutes"], FOCUS_STEPS["break_minutes"]),
+        )
+        self._focus_minutes_row(box, "focus_minutes", "Focus length", "Length of a focus session.")
+        self._focus_minutes_row(box, "break_minutes", "Break length", "Length of a break between sessions.")
+
         self._section(box, "Pinned app shortcuts")
         self._hint(
             box,
@@ -528,6 +544,60 @@ class SettingsDialog(Gtk.Dialog):
         self._custom_sites_status = _label("", "settings-sub", wrap=True, max_chars=78)
         box.pack_start(self._custom_sites_status, False, False, 0)
         return box
+
+    # -- focus timer lengths -------------------------------------------------
+    def _focus_minutes_row(self, box, key, title, hint):
+        low, high = FOCUS_LIMITS[key]
+        step = FOCUS_STEPS[key]
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18)
+        row.set_margin_top(4)
+        text_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+        text_col.set_hexpand(True)
+        text_col.pack_start(_label(title, "row-title"), False, False, 0)
+        text_col.pack_start(
+            _label("%s Range: %d–%d minutes." % (hint, low, high), "settings-sub", wrap=True, max_chars=56),
+            False, False, 0,
+        )
+        row.pack_start(text_col, True, True, 0)
+        controls = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        controls.set_valign(Gtk.Align.CENTER)
+        name = "focus" if key == "focus_minutes" else "break"
+        minus = _button("−", lambda k=key: self._step_focus_minutes(k, -1),
+                        tooltip="Decrease %s length by %d min" % (name, step))
+        value = _label("", "value-label", xalign=0.5)
+        value.set_size_request(58, -1)
+        plus = _button("+", lambda k=key: self._step_focus_minutes(k, 1),
+                       tooltip="Increase %s length by %d min" % (name, step))
+        controls.pack_start(minus, False, False, 0)
+        controls.pack_start(value, False, False, 0)
+        controls.pack_start(plus, False, False, 0)
+        row.pack_end(controls, False, False, 0)
+        self._focus_value_labels[key] = value
+        self._focus_buttons[key] = (minus, plus)
+        box.pack_start(row, False, False, 0)
+        self._sync_focus_controls()
+
+    def _step_focus_minutes(self, key, direction):
+        low, high = FOCUS_LIMITS[key]
+        step = FOCUS_STEPS[key]
+        current = focus_minutes(self.app.store, key)
+        new = max(low, min(high, current + direction * step))
+        if new != current:
+            set_focus_minutes(self.app.store, key, new)
+        self._sync_focus_controls()
+
+    def _sync_focus_controls(self):
+        if not self._focus_value_labels:
+            return
+        for key, value_label in self._focus_value_labels.items():
+            low, high = FOCUS_LIMITS[key]
+            current = focus_minutes(self.app.store, key)
+            value_label.set_text("%d min" % current)
+            minus, plus = self._focus_buttons.get(key, (None, None))
+            if minus is not None:
+                minus.set_sensitive(current > low)
+            if plus is not None:
+                plus.set_sensitive(current < high)
 
     # -- custom shortcuts (pinned apps and websites) ------------------------
     def _refresh_custom_apps(self):

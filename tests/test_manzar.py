@@ -76,6 +76,30 @@ class ConfigTests(unittest.TestCase):
         self.assertIs(bad["home_screen"], False)
         self.assertEqual(bad["custom_apps"], [])
 
+    def test_focus_minute_settings(self):
+        self.assertEqual(config.DEFAULTS["focus"], {"focus_minutes": 25, "break_minutes": 5})
+        cases = [
+            ({"focus": {"focus_minutes": 0}}, "focus_minutes", 5),
+            ({"focus": {"focus_minutes": 999}}, "focus_minutes", 120),
+            ({"focus": {"focus_minutes": "abc"}}, "focus_minutes", 25),
+            ({"focus": {"focus_minutes": 12.6}}, "focus_minutes", 13),
+            ({"focus": {"break_minutes": 0}}, "break_minutes", 1),
+            ({"focus": {"break_minutes": 90}}, "break_minutes", 60),
+            ({}, "break_minutes", 5),
+        ]
+        for data, key, expected in cases:
+            self.assertEqual(config.focus_minutes(FakeStore(data), key), expected, (data, key))
+        with tempfile.TemporaryDirectory() as tmp:
+            store = config.SettingsStore(tmp)
+            self.assertTrue(config.set_focus_minutes(store, "focus_minutes", 45))
+            self.assertFalse(config.set_focus_minutes(store, "focus_minutes", 45))
+            self.assertEqual(store.get("focus.focus_minutes"), 45)
+            config.set_focus_minutes(store, "break_minutes", 999)
+            self.assertEqual(store.get("focus.break_minutes"), 60)
+            reloaded = config.SettingsStore(tmp)
+            self.assertEqual(reloaded.get("focus.focus_minutes"), 45)
+            self.assertEqual(reloaded.get("focus.break_minutes"), 60)
+
     def test_store_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = config.SettingsStore(tmp)
@@ -394,7 +418,7 @@ class ThemeAndLayoutTests(unittest.TestCase):
         css = theme.build_css({"theme": "dark"})
         for token in (".card-topapps", ".card-topsites", ".clock-card", ".card-dayprogress",
                       ".home-root", ".btn-icon-card", ".btn-icon-header", ".site-row", ".app-row",
-                      ".t-site-pin", ".badge-0", ".t-card-hint"):
+                      ".t-site-pin", ".badge-0", ".t-card-hint", ".btn-step", ".t-focus-duration"):
             self.assertIn(token, css, token)
         for old in (".card-codex", ".card-claude", ".card-grok", ".t-usage"):
             self.assertNotIn(old, css)

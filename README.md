@@ -16,7 +16,7 @@
 - Today's browser history from Firefox and Chromium-family browsers in **Top websites**.
 - Pin up to **6 daily-use apps**. Click a row to focus its running window or launch it.
 - Add up to **5 custom websites**. Click a row to open it in your default browser.
-- Media controls, focus timer, day progress, optional email widget, colors and dark/light themes.
+- Media controls, adjustable focus timer with notifications, day progress, optional email widget, colors and dark/light themes.
 - Full dashboard and three small layouts: panorama, portrait and compact.
 - Optional home-screen mode and Cinnamon login autostart.
 - App shortcuts and websites are stored locally in the user's Manzar settings file.
@@ -88,6 +88,10 @@ Open **Settings → Widgets** or use the **+** button on the relevant card:
 - Remove or manage entries from the same Widgets settings section. Right-click a card for its add/manage shortcuts.
 
 Screen-time information and browser history are read locally. Manzar does not upload app usage or browser history. The weather and prayer-time widgets make requests to their respective public services when they refresh.
+
+## Focus timer
+
+The Focus timer card starts with a 25-minute focus session and a 5-minute break. Use the **−** and **+** buttons on the card, or **Settings → Widgets → Focus timer lengths**, to change the active length: focus sessions adjust in 5-minute steps from 5 to 120 minutes, and breaks in 1-minute steps from 1 to 60 minutes. Completed focus sessions are counted for today.
 
 ## Settings and data locations
 

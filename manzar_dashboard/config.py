@@ -19,6 +19,11 @@ WIDGET_KEYS = [
     "screentime", "mail", "topapps", "topsites",
 ]
 
+# Focus timer durations (minutes), stored under the "focus" settings key.
+FOCUS_DEFAULTS = {"focus_minutes": 25, "break_minutes": 5}
+FOCUS_LIMITS = {"focus_minutes": (5, 120), "break_minutes": (1, 60)}
+FOCUS_STEPS = {"focus_minutes": 5, "break_minutes": 1}
+
 DEFAULTS = {
     "version": 1,
     "location": {
@@ -40,6 +45,8 @@ DEFAULTS = {
     "custom_apps": [],              # pinned app shortcuts shown first in Top apps
     "custom_sites": [],             # pinned website shortcuts shown first in Top websites
     "opacity": {"dashboard": 100, "card": 100, "foreground": 100},
+    "focus": dict(FOCUS_DEFAULTS),
+
     "colors": {
         "shared": None,
         "clock": None,
@@ -61,6 +68,31 @@ DEFAULTS = {
         "use_ssl": True,
     },
 }
+
+
+def focus_minutes(store, key):
+    """Return a stored focus/break length clamped to its allowed range."""
+    default = FOCUS_DEFAULTS[key]
+    low, high = FOCUS_LIMITS[key]
+    value = store.get("focus.%s" % key, default)
+    if value is None:
+        value = default
+    try:
+        minutes = int(round(float(value)))
+    except (TypeError, ValueError):
+        minutes = default
+    return max(low, min(high, minutes))
+
+
+def set_focus_minutes(store, key, value):
+    """Store a clamped focus/break length and return whether it changed."""
+    low, high = FOCUS_LIMITS[key]
+    try:
+        minutes = int(round(float(value)))
+    except (TypeError, ValueError):
+        minutes = FOCUS_DEFAULTS[key]
+    minutes = max(low, min(high, minutes))
+    return store.set("focus.%s" % key, minutes)
 
 
 def _xdg(env_name, fallback):
